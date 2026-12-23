@@ -96,7 +96,8 @@ function slider(e,box,k,title){
 function time(e,box,k,title){
  const i=add(add(box,'label',title),'input');i.type='datetime-local';i.value=local(e[k]);
  i.onchange=()=>{const x={...e,[k]:new Date(i.value).getTime()};
-  if(x[k]&&x[k]<=Date.now()&&(!x.end||x.end>x.start)){e[k]=x[k];flash={k,until:Date.now()+3000};save(e);render()}else{i.value=local(e[k]);say('Ta godzina nie pasuje.')}};
+  if(k==='start'&&e.end&&x.start>=e.end)x.end=Math.min(Date.now(),x.start+(e.end-e.start));
+  if(x[k]&&x[k]<=Date.now()&&(!x.end||x.end>x.start)){e[k]=x[k];e.end=x.end;flash={k,until:Date.now()+3000};save(e);render()}else{i.value=local(e[k]);say('Ta godzina nie pasuje.')}};
  if(flash&&flash.k===k&&Date.now()<flash.until){i.parentNode.className='saved';add(i.parentNode,'span','✓ Godzina zapisana: '+fmt(e[k]));i.closest('details').open=true}
 }
 const create=()=>({id:'e'+Date.now(),start:Date.now(),end:null,pain:null,hp:null,period:'',note:'',meds:[]});
@@ -149,7 +150,7 @@ function summary(app,e){
   add(app,'h2','Typ bólu');const tr=add(app,'div','','row');for(const t of TYPES)chip(tr,t,e.type===t,v=>{e.type=v?t:'';save(e)});
   add(app,'h2','Dodatkowe objawy');add(app,'p','Nagłe lub nowe drętwienie, osłabienie albo zaburzenia mowy: dzwoń pod 112 i nie bierz kolejnej dawki.','m');chips(e,app,'symptoms',GROUPS[0][2]);
   text(app,'Inne objawy',e.symptomsOther,v=>{e.symptomsOther=v;save(e)});
-  const d=add(app,'details');add(d,'summary','Popraw godziny');time(e,d,'start','Początek');time(e,d,'end','Koniec');
+  const d=add(app,'details');add(d,'summary','Popraw godziny');d.open=!!view.times;time(e,d,'start','Początek');time(e,d,'end','Koniec');
   let sure=false;const x=btn(d,'Usuń ten wpis',()=>{if(!sure){sure=true;x.textContent='Naciśnij jeszcze raz, aby usunąć';return}save(e,true);view=null;render()},'wide');
  }else if(n===1){
   if(e.meds.length)add(app,'p','Zapisane jako przyjęte:');
@@ -160,11 +161,11 @@ function summary(app,e){
    inp.onchange=()=>{const v=new Date(inp.value).getTime();if(v&&v<=Date.now()){m.t=v;flash={k:'dose'+i,until:Date.now()+3000};save(e);render()}else{inp.value=local(m.t);say('Ta godzina nie pasuje.')}};
    if(flash&&flash.k==='dose'+i&&Date.now()<flash.until){l.className='saved';add(l,'span','✓ Godzina zapisana')}
   });
-  add(app,'p','Dodaj lek (zapisze obecną godzinę). Nie łącz FRIMIG DUO z FRIMIGIEM. Między FRIMIGIEM lub FRIMIG DUO a ZOLMILES zachowaj co najmniej 24 godziny.','m');
+  add(app,'p','Dodaj lek i sprawdź godzinę przyjęcia. Nie łącz FRIMIG DUO z FRIMIGIEM. Między FRIMIGIEM lub FRIMIG DUO a ZOLMILES zachowaj co najmniej 24 godziny.','m');
   const row=add(app,'div','','row');
-  for(const m of MEDS)btn(row,m,()=>{e.meds.push({t:Date.now(),n:m,q:m===DUO?0.5:1});e.noMed=false;save(e);render()});
+  for(const m of MEDS)btn(row,m,()=>{e.meds.push({t:medTime(e),n:m,q:m===DUO?0.5:1});e.noMed=false;save(e);render()});
   if(!e.meds.length&&!e.medOther)chip(row,'Nie brałam leków',!!e.noMed,v=>{e.noMed=v;save(e)});
-  text(app,'Inny lek',e.medOther,v=>{e.medOther=v;e.medOtherAt=v?Date.now():null;if(v)e.noMed=false;save(e)});
+  text(app,'Inny lek',e.medOther,v=>{e.medOther=v;e.medOtherAt=v?medTime(e):null;if(v)e.noMed=false;save(e)});
   add(app,'h2','Efekt leku');chips(e,app,'effect',EFFECTS);
   const s=add(app,'div','','sage');add(s,'h2','Co przyniosło ulgę?');chips(e,s,'helped',GROUPS[1][2]);
   text(s,'Inne',e.helpedOther,v=>{e.helpedOther=v;save(e)});
@@ -206,6 +207,13 @@ function weather(start){
 fetch('https://api.open-meteo.com/v1/forecast?latitude=52.41&longitude=16.93&hourly=pressure_msl,temperature_2m,relative_humidity_2m,wind_gusts_10m&past_days=92&forecast_days=2&timeformat=unixtime')
  .then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{meteo=j.hourly;if(!document.activeElement.matches('input,textarea'))render()})
  .catch(()=>meteoText='Nie udało się pobrać pogody.');
+function addMissing(y,m,d){
+ const now=Date.now(),midnight=new Date(y,m-1,d).getTime();
+ if(midnight>now)return say('Nie można dodać wpisu w przyszłości.');
+ const e=create();e.start=Math.max(midnight,Math.min(midnight+432e5,now-72e5));e.end=Math.min(now,e.start+72e5);
+ save(e);view={id:e.id,step:0,times:true};render();scrollTo(0,0);say('Dodano wpis. Ustaw godziny.',()=>save(e,true));
+}
+const medTime=e=>e.end&&Date.now()-e.end>36e5?e.start:Date.now();
 function calendar(app){
  const mo=calMonth||local(Date.now()).slice(0,7),[y,m]=mo.split('-').map(Number);
  const bar=add(app,'div','','month'),move=d=>{calMonth=local(new Date(y,m-1+d,1,12).getTime()).slice(0,7);render()};
@@ -215,9 +223,10 @@ function calendar(app){
  for(let d=1;d<=new Date(y,m,0).getDate();d++){
   const day=mo+'-'+String(d).padStart(2,'0'),on=t=>t&&local(t).slice(0,10)===day,eps=list.filter(e=>on(e.start));
   const marks=[[eps.length,'d1','ból'],[list.some(e=>e.meds.some(x=>on(x.t))||on(e.medOtherAt)),'d2','lek'],[eps.some(e=>[true,'tak'].includes(e.period)),'d3','miesiączka']].filter(x=>x[0]);
-  const b=btn(g,String(d),()=>{const e=eps.find(x=>x.end);if(e){view={id:e.id,step:0};render();scrollTo(0,0)}});
+  const b=btn(g,String(d),()=>{const e=eps.find(x=>x.end);if(e){view={id:e.id,step:0};render();scrollTo(0,0)}else if(eps.length)say('Ten napad jeszcze trwa.');else addMissing(y,m,d)});
   b.setAttribute('aria-label',[d,...marks.map(x=>x[2])].join(', '));add(b,'br');for(const x of marks)add(b,'i','','dot '+x[1]);
  }
+ add(app,'p','Dotknij pustego dnia, aby dodać brakujący wpis.','m');
  const k=add(app,'p','','m');for(const [c,t] of [['d1','ból'],['d2','lek'],['d3','miesiączka']]){add(k,'i','','dot '+c);k.append(' '+t+'   ')}
 }
 function tiles(e,box){
