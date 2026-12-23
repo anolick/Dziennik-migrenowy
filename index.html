@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dzienniczek migreny</title>
 <meta name="claude:search" content="Dzienniczek migreny po polsku. Przyciskami zapisuje się początek i koniec bólu głowy oraz przyjęcie leku, z datą i godziną; suwakami ocenia ból i samopoczucie. Ma historię i eksport do CSV.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#10111f;--card:#1a1c30;--ink:#d9daea;--mute:#9a9ebc;--line:#33375a;--pain:#98334a;--med:#4d519c;--ok:#23695a;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
@@ -19,24 +20,51 @@ label{display:block;margin:10px 0}summary{cursor:pointer;min-height:40px}
 [hidden]{display:none!important}
 .red{background:#4d1d24;border:1px solid #d0606c;color:#ffdfe2;border-radius:14px;padding:4px 12px 8px;margin:18px 0}.red h2{margin-top:10px}.red button{background:#672a33;border-color:#b5656f;color:#ffdfe2}.red [aria-pressed=true]{background:#f0a0a8;color:#33080e}
 .cat{border-radius:12px;padding:8px 12px;margin:8px 0;color:#f1f1f8}.cat summary{font-weight:700;padding-top:6px}.cat button{background:#0004;border-color:#fff5;color:#f1f1f8}.cat [aria-pressed=true]{background:#f1f1f8;color:#17182a}
-.saved input{border:2px solid #7fd1a8;animation:pop .7s ease 2}.saved span{display:block;color:#7fd1a8;font-weight:700}
-@keyframes pop{50%{transform:scale(1.04);background:#23695a}}@media(prefers-reduced-motion:reduce){.saved input{animation:none}}
-.dose{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#4a3a17;border:1px solid #c99a3d;color:#ffe6ad;border-radius:12px;padding:10px;margin:8px 0}.dose button{flex:none}
+.saved input{border:2px solid #7fd1a8}.saved span{display:block;color:#7fd1a8;font-weight:700}
+.dose label{flex-basis:100%;margin:0}
+.dose{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#4a3a17;border:1px solid #c99a3d;color:#ffe6ad;border-radius:12px;padding:10px;margin:8px 0}.dose button{flex:none}
 .sage{background:#26372c;border:1px solid #8fae92;color:#e2eee1;border-radius:14px;padding:4px 12px 8px;margin:18px 0}.sage h2{margin-top:10px;color:#bcd8bd}.sage button,.sage input[type=text]{background:#31473a;border-color:#718f76;color:#e2eee1}.sage [aria-pressed=true]{background:#a9c6a7;color:#15241a}
+.wideview{max-width:none}.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:12px}th,td{border:1px solid var(--line);padding:3px;text-align:center;min-width:22px}th:first-child{text-align:left;min-width:150px}
+:root{--bg:#12131c;--card:#1c1e2b;--ink:#dad7d2;--mute:#9d9ba8;--line:#32354a;--pain:#b85c66;--med:#c29a5b;--ok:#8daa91;--nav:#9c96c9}
+body{font:17px/1.55 Nunito,system-ui,sans-serif}main{padding-bottom:40px}
+button,.btn{border-radius:18px;transition:background-color .25s,border-color .25s}
+.pain{background:var(--pain);color:#fff}.med{background:var(--med);color:#211809}.ok{background:var(--ok);color:#101d13}
+.next,[aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:#15142a}
+.round{width:230px;height:230px;border-radius:50%;margin:16vh auto 18px;font-size:1.5rem;box-shadow:0 0 0 14px #b85c6626}
+.timer{font-size:2.6rem;font-weight:800;text-align:center;margin:18px 0 0}.center{text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 14px}.tiles button{min-height:56px;font-size:1.25rem;padding:0}.tiles [aria-pressed=true]{background:var(--pain);border-color:var(--ink);color:#fff}
+.bar{display:flex;gap:6px}.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}.bar i.on{background:var(--nav)}
+.nav{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--bg);padding:8px 0;margin-top:20px}.nav .big{min-height:56px;margin:0 0 8px}
+#toast{bottom:150px;border-color:var(--nav)}
+.cat{background:var(--card);border-radius:18px;color:var(--ink)}.cat button{background:var(--bg);border-color:var(--line);color:var(--ink)}.cat [aria-pressed=true]{background:var(--nav);color:#15142a}
+.red{background:#3a1f27;border-color:#8e3f4c;border-radius:18px}.red button{background:#4a2831;border-color:#8e3f4c}
+.sage{background:#212d26;border-color:#8daa91;border-radius:18px}.sage [aria-pressed=true]{background:#8daa91;color:#101d13}
+.dose{background:#332a1b;border-color:#c29a5b;border-radius:18px;color:#eed9b0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;background:var(--card);border-radius:18px;padding:10px 6px}.cal button{min-height:48px;padding:2px 0;border:0;background:none;font-weight:400;border-radius:10px}.cal small{color:var(--mute)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 1px}.d1{background:var(--pain)}.d2{background:var(--med)}.d3{background:#e0455e;border-radius:1px}
+.month{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.hist{display:flex;gap:8px;margin:10px 0}.hist button:first-child{flex:1}
+@media print{@page{size:A4 landscape;margin:8mm}:root{--bg:#fff;--ink:#000;--line:#888}.noprint,#toast{display:none!important}main{padding:0}.scroll{overflow:visible}table{font-size:8px;width:100%}th,td{min-width:0;padding:1px}th:first-child{min-width:110px}h1{font-size:14px}}
 </style></head><body><main id="app"><p>Wczytuję…</p></main><div id="toast" role="status" hidden><span></span><button>Cofnij</button></div>
 <script>
 const $=id=>document.getElementById(id);
-let list=[],col=null,dl=null,view=null,openCats=new Set(),flash=null,timer,hide,queue=Promise.resolve();
+let list=[],col=null,dl=null,view=null,openCats=new Set(),calMonth='',flash=null,timer,hide,queue=Promise.resolve();
 const fmt=t=>t?new Date(t).toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'}):'';
 const local=t=>t?new Date(t-new Date(t).getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
 const dur=ms=>{const m=Math.max(0,Math.round(ms/6e4));return Math.floor(m/60)+' godz. '+m%60+' min'};
-const HALF='Pół tabletki FRIMIG DUO (sumatryptan 42,5 mg + naproksen 250 mg)';
-const MEDS=[HALF,'FRIMIG DUO (sumatryptan 85 mg + naproksen 500 mg)','FRIMIG (sumatryptan 50 mg)'];
-const GROUPS=[['symptoms','Dodatkowe objawy',['Wrażliwość na dźwięk','Wrażliwość na światło','Nudności','Wymioty']],
-['helped','Co pomogło?',['FRIMIG DUO','FRIMIG','Odpoczynek w łóżku','Zimny okład na głowę','Ciepły okład na głowę','Spacer']],
-['causes','Możliwa przyczyna?',['#Sen i rytm dnia','Za mało snu','Za dużo snu','Nieregularne pory snu','Zmiana czasu lub strefy czasowej','Praca zmianowa','Brak odpoczynku','#Jedzenie i picie','Pominięty posiłek','Za mało kalorii','Za mało wody','Alkohol','Czerwone wino','Nadmiar kofeiny','Odstawienie kofeiny','Dojrzewające sery','Przetworzone wędliny','Glutaminian sodu','Aspartam','Czekolada','Cytrusy','#Hormony','Owulacja','#Emocje','Stres','Spadek napięcia po stresie','Silne emocje','Lęk','Obniżony nastrój','#Bodźce','Jaskrawe lub migające światło','Ekrany','Hałas','Silne zapachy','Dym','#Pogoda i otoczenie','Zmiana ciśnienia','Zmiana temperatury','Zmiana wilgotności','Upał','Mróz','Silny wiatr','Duszne pomieszczenie','Duża wysokość','#Ciało i zdrowie','Intensywny wysiłek','Napięcie karku i ramion','Długa praca w jednej pozycji','Zaciskanie zębów','Zmęczenie wzroku','Infekcja','Długa podróż']]];
-const norm=e=>({...e,meds:(e.meds||[]).map(m=>typeof m==='number'?{t:m,n:HALF}:m)});
-const medText=m=>m.n+': '+fmt(m.t);
+const DUO='FRIMIG DUO';
+const OLD={'Pół tabletki FRIMIG DUO (sumatryptan 42,5 mg + naproksen 250 mg)':0.5,'FRIMIG DUO (sumatryptan 85 mg + naproksen 500 mg)':1};
+const MEDS=[DUO,'FRIMIG (sumatryptan 50 mg)','ZOLMILES 5 mg'];
+const GROUPS=[['symptoms','Dodatkowe objawy',['Wrażliwość na dźwięk','Wrażliwość na światło','Nudności','Wymioty','Wrażliwość na zapach','Drętwienie lub mrowienie','Dreszcze, poty','Zawroty głowy','Zaburzenia mowy','Aura']],
+['helped','Co pomogło?',['FRIMIG DUO','FRIMIG','ZOLMILES','Odpoczynek w łóżku','Zimny okład na głowę','Ciepły okład na głowę','Spacer']],
+['causes','Możliwa przyczyna?',['#Sen i rytm dnia','Za mało snu','Za dużo snu','Nieregularne pory snu','Zmiana czasu lub strefy czasowej','Praca zmianowa','Brak odpoczynku','#Jedzenie i picie','Pominięty posiłek','Za mało kalorii','Za mało wody','Alkohol','Czerwone wino','Nadmiar kofeiny','Odstawienie kofeiny','Dojrzewające sery','Przetworzone wędliny','Glutaminian sodu','Aspartam','Czekolada','Cytrusy','Orzechy','#Emocje','Stres','Spadek napięcia po stresie','Silne emocje','Lęk','Obniżony nastrój','#Bodźce','Jaskrawe lub migające światło','Ekrany','Hałas','Silne zapachy','Dym','#Pogoda i otoczenie','Zmiana ciśnienia','Zmiana temperatury','Zmiana wilgotności','Upał','Mróz','Silny wiatr','Duszne pomieszczenie','Duża wysokość','#Ciało i zdrowie','Intensywny wysiłek','Napięcie karku i ramion','Długa praca w jednej pozycji','Zaciskanie zębów','Zmęczenie wzroku','Infekcja','Długa podróż','#Leki','Antykoncepcja hormonalna','Nitraty']]];
+const TYPES=['Migrenowy','Napięciowy','Inny ból'];
+const EFFECTS=['Ból ustąpił w ciągu 2 godzin','Ból się zmniejszył','Objawy mniej dokuczliwe'];
+const EXTRA=['Drętwienie lub mrowienie','Dreszcze, poty','Zawroty głowy','Zaburzenia mowy','Aura'];
+const qty=m=>m.q??(m.n===DUO?0.5:1);
+const fix=m=>typeof m==='number'?{t:m,n:DUO,q:0.5}:m.n in OLD?{...m,n:DUO,q:m.q??OLD[m.n]}:m;
+const norm=e=>({...e,meds:(e.meds||[]).map(fix)});
+const medText=m=>m.n+', '+String(qty(m)).replace('.',',')+' tabl.: '+fmt(m.t);
 const picked=(e,k)=>[...(e[k]||[]),e[k+'Other']].filter(Boolean).join(', ');
 const active=()=>list.find(e=>!e.end);
 const copy=e=>JSON.parse(JSON.stringify(e));
@@ -74,21 +102,22 @@ function time(e,box,k,title){
 const create=()=>({id:'e'+Date.now(),start:Date.now(),end:null,pain:null,hp:null,period:'',note:'',meds:[]});
 function takeHalf(){
  const a=active(),prev=a&&copy(a),e=a||create();
- if(e.meds.some(m=>m.n===HALF&&Date.now()-m.t<6e4))return;
- e.meds.push({t:Date.now(),n:HALF});e.noMed=false;save(e);render();
+ if(e.meds.some(m=>m.n===DUO&&Date.now()-m.t<6e4))return;
+ e.meds.push({t:Date.now(),n:DUO,q:0.5});e.noMed=false;save(e);render();
  say('Zapisano lek',()=>prev?save(prev):save(e,true));
 }
 function home(app){
  add(app,'h1','Dzienniczek migreny');
  const a=active();
  if(a){
-  add(app,'p','Napad trwa '+dur(Date.now()-a.start)+', od '+fmt(a.start));
+  add(app,'div',dur(Date.now()-a.start),'timer');add(app,'p','Napad trwa od '+fmt(a.start),'m center');
   if(Date.now()-a.start>=72e5)add(app,'p','Minęły 2 godziny. Czy już jest lepiej?').style.fontWeight=700;
-  slider(a,app,'pain','Siła bólu');
- }else btn(app,'Boli mnie głowa',()=>{const e=create();save(e);render();say('Zapisano początek',()=>save(e,true))},'big pain');
+  tiles(a,app);
+ }else btn(app,'Boli mnie głowa',()=>{const e=create();save(e);render();say('Zapisano początek',()=>save(e,true))},'big pain round');
  btn(app,'Wzięłam ½ tabletki Frimig Duo',takeHalf,'big med');
  if(a){
   for(const m of a.meds)add(app,'p',medText(m),'m');
+  if(a.meds.some(m=>Date.now()-m.t>=72e5)){add(app,'h2','Jak zadziałał lek po 2 godzinach?');chips(a,app,'effect',EFFECTS)}
   btn(app,'Już dobrze',()=>{const prev=copy(a);a.end=Date.now();save(a);view={id:a.id,step:0};render();say('Zapisano koniec',()=>save(prev))},'big ok');
   const d=add(app,'details');add(d,'summary','Popraw godzinę początku');time(a,d,'start','Początek');
   const iso=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,'');
@@ -100,27 +129,43 @@ function home(app){
  const month=local(Date.now()).slice(0,7);
  const days=new Set(list.flatMap(e=>[...e.meds.map(m=>m.t),e.medOtherAt||0]).map(local).filter(t=>t.startsWith(month)).map(t=>t.slice(0,10))).size;
  add(app,'p','Dni z lekiem w tym miesiącu: '+days+(days>=8?'. Przy 10 lub więcej dniach lek może sam nasilać bóle. Porozmawiaj z lekarzem.':''),'m');
- for(const e of list.filter(e=>e.end))btn(app,fmt(e.start)+', '+dur(e.end-e.start)+(e.pain!=null?', ból '+e.pain:''),()=>{view={id:e.id,step:0};render();scrollTo(0,0)},'wide');
+ btn(app,'Zestawienie miesiąca dla lekarza',()=>{view={month:local(Date.now()).slice(0,7)};render();scrollTo(0,0)},'wide');
+ calendar(app);
+ for(const e of list.filter(e=>e.end)){
+  const r=add(app,'div','','hist');
+  btn(r,fmt(e.start)+', '+dur(e.end-e.start)+(e.pain!=null?', ból '+e.pain:''),()=>{view={id:e.id,step:0};render();scrollTo(0,0)});
+  let sure=false;const x=btn(r,'Usuń',()=>{if(!sure){sure=true;x.textContent='Na pewno?';return}save(e,true);render();say('Usunięto wpis',()=>save(e))});
+  x.setAttribute('aria-label','Usuń wpis z '+fmt(e.start));
+ }
  if(list.length)btn(app,'Pobierz historię (CSV)',exportCsv,'wide');
 }
 function summary(app,e){
  const n=view.step,go=i=>{if(i>2){view=null;say('Zapisano')}else view.step=i;render();scrollTo(0,0)};
+ const pb=add(app,'div','','bar');for(let i=0;i<3;i++)add(pb,'i','',i<=n?'on':'');
  add(app,'p','Krok '+(n+1)+' z 3. Możesz pominąć.','m');
  add(app,'h1',['Jak było?','Co wzięłaś i co pomogło?','Co mogło wywołać?'][n]);
  if(n===0){
-  slider(e,app,'pain','Siła bólu');slider(e,app,'hp','Samopoczucie (HP)');
-  add(app,'h2','Dodatkowe objawy');chips(e,app,'symptoms',GROUPS[0][2]);
+  tiles(e,app);slider(e,app,'hp','Samopoczucie (HP)');
+  add(app,'h2','Typ bólu');const tr=add(app,'div','','row');for(const t of TYPES)chip(tr,t,e.type===t,v=>{e.type=v?t:'';save(e)});
+  add(app,'h2','Dodatkowe objawy');add(app,'p','Nagłe lub nowe drętwienie, osłabienie albo zaburzenia mowy: dzwoń pod 112 i nie bierz kolejnej dawki.','m');chips(e,app,'symptoms',GROUPS[0][2]);
   text(app,'Inne objawy',e.symptomsOther,v=>{e.symptomsOther=v;save(e)});
   const d=add(app,'details');add(d,'summary','Popraw godziny');time(e,d,'start','Początek');time(e,d,'end','Koniec');
   let sure=false;const x=btn(d,'Usuń ten wpis',()=>{if(!sure){sure=true;x.textContent='Naciśnij jeszcze raz, aby usunąć';return}save(e,true);view=null;render()},'wide');
  }else if(n===1){
   if(e.meds.length)add(app,'p','Zapisane jako przyjęte:');
-  e.meds.forEach((m,i)=>{const d=add(app,'div','','dose');add(d,'span','✓ '+medText(m));btn(d,'Usuń',()=>{const prev=copy(e);e.meds.splice(i,1);save(e);render();say('Usunięto dawkę',()=>save(prev))})});
-  add(app,'p','Dodaj lek (zapisze obecną godzinę). Nie łącz FRIMIG DUO z dodatkowym FRIMIGIEM bez zgody lekarza.','m');
+  e.meds.forEach((m,i)=>{const d=add(app,'div','','dose');add(d,'span','✓ '+m.n);btn(d,'Usuń',()=>{const prev=copy(e);e.meds.splice(i,1);save(e);render();say('Usunięto dawkę',()=>save(prev))});
+   const ql=add(d,'label','Liczba tabletek'),qi=add(ql,'input');qi.type='text';qi.inputMode='decimal';qi.value=String(qty(m)).replace('.',',');
+   qi.onchange=()=>{const v=parseFloat(qi.value.replace(',','.'));if(v>0&&v<=10){m.q=v;save(e);render()}else qi.value=qty(m)};
+   const l=add(d,'label','Godzina przyjęcia'),inp=add(l,'input');inp.type='datetime-local';inp.value=local(m.t);
+   inp.onchange=()=>{const v=new Date(inp.value).getTime();if(v&&v<=Date.now()){m.t=v;flash={k:'dose'+i,until:Date.now()+3000};save(e);render()}else{inp.value=local(m.t);say('Ta godzina nie pasuje.')}};
+   if(flash&&flash.k==='dose'+i&&Date.now()<flash.until){l.className='saved';add(l,'span','✓ Godzina zapisana')}
+  });
+  add(app,'p','Dodaj lek (zapisze obecną godzinę). Nie łącz FRIMIG DUO z FRIMIGIEM. Między FRIMIGIEM lub FRIMIG DUO a ZOLMILES zachowaj co najmniej 24 godziny.','m');
   const row=add(app,'div','','row');
-  for(const m of MEDS.slice(1))btn(row,m,()=>{e.meds.push({t:Date.now(),n:m});e.noMed=false;save(e);render()});
+  for(const m of MEDS)btn(row,m,()=>{e.meds.push({t:Date.now(),n:m,q:m===DUO?0.5:1});e.noMed=false;save(e);render()});
   if(!e.meds.length&&!e.medOther)chip(row,'Nie brałam leków',!!e.noMed,v=>{e.noMed=v;save(e)});
   text(app,'Inny lek',e.medOther,v=>{e.medOther=v;e.medOtherAt=v?Date.now():null;if(v)e.noMed=false;save(e)});
+  add(app,'h2','Efekt leku');chips(e,app,'effect',EFFECTS);
   const s=add(app,'div','','sage');add(s,'h2','Co przyniosło ulgę?');chips(e,s,'helped',GROUPS[1][2]);
   text(s,'Inne',e.helpedOther,v=>{e.helpedOther=v;save(e)});
  }else{
@@ -135,14 +180,14 @@ function summary(app,e){
   for(const h of w.hits){if(top.includes(h))top.splice(top.indexOf(h),1);top.unshift(h)}
   add(app,'h2','Możliwa przyczyna');add(app,'p',w.info,'m');
   chips(e,app,'causes',[...new Set([...top,...(e.causes||[]).filter(c=>!all.includes(c))])]);
-  const colors=['#2c3566','#5e3a17','#5c2448','#43296b','#55490f','#174a63','#553229'];let cat=-1,title,opts=[];
-  const flush=()=>{if(cat<0)return;const i=cat,d=add(app,'details','','cat'),n=opts.filter(o=>(e.causes||[]).includes(o)).length;d.style.background=colors[i];d.open=openCats.has(i);d.ontoggle=()=>{if(d.isConnected)d.open?openCats.add(i):openCats.delete(i)};add(d,'summary',title+(n?' (zaznaczone: '+n+')':''));chips(e,d,'causes',opts);opts=[]};
+  const colors=['#7d86c9','#c2895a','#a68ac9','#c4b45e','#6fa9c4','#b98272','#8e99ad'],icons=['🌙','🍽️','💭','💡','🌦️','🧍','💊'];let cat=-1,title,opts=[];
+  const flush=()=>{if(cat<0)return;const i=cat,d=add(app,'details','','cat'),n=opts.filter(o=>(e.causes||[]).includes(o)).length;d.style.borderLeft='6px solid '+colors[i];d.open=openCats.has(i);d.ontoggle=()=>{if(d.isConnected)d.open?openCats.add(i):openCats.delete(i)};add(d,'summary',icons[i]+' '+title+(n?' (zaznaczone: '+n+')':''));chips(e,d,'causes',opts);opts=[]};
   for(const o of GROUPS[2][2]){if(o[0]==='#'){flush();cat++;title=o.slice(1)}else opts.push(o)}flush();
   text(app,'Inna przyczyna',e.causesOther,v=>{e.causesOther=v;save(e)});
   const t=add(add(app,'label','Notatka'),'textarea');t.rows=2;t.value=e.note||'';t.onchange=()=>{e.note=t.value;save(e)};
  }
- btn(app,n<2?'Dalej':'Gotowe',()=>go(n+1),'big med');
- const row=add(app,'div','','row');
+ const nav=add(app,'div','','nav');btn(nav,n<2?'Dalej':'Gotowe',()=>go(n+1),'big next');
+ const row=add(nav,'div','','row');
  if(n)btn(row,'Wstecz',()=>go(n-1));
  btn(row,'Zamknij',()=>go(3));
 }
@@ -161,14 +206,68 @@ function weather(start){
 fetch('https://api.open-meteo.com/v1/forecast?latitude=52.41&longitude=16.93&hourly=pressure_msl,temperature_2m,relative_humidity_2m,wind_gusts_10m&past_days=92&forecast_days=2&timeformat=unixtime')
  .then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{meteo=j.hourly;if(!document.activeElement.matches('input,textarea'))render()})
  .catch(()=>meteoText='Nie udało się pobrać pogody.');
+function calendar(app){
+ const mo=calMonth||local(Date.now()).slice(0,7),[y,m]=mo.split('-').map(Number);
+ const bar=add(app,'div','','month'),move=d=>{calMonth=local(new Date(y,m-1+d,1,12).getTime()).slice(0,7);render()};
+ btn(bar,'‹',()=>move(-1)).setAttribute('aria-label','Poprzedni miesiąc');add(bar,'b',new Date(y,m-1,1).toLocaleDateString('pl-PL',{month:'long',year:'numeric'}));btn(bar,'›',()=>move(1)).setAttribute('aria-label','Następny miesiąc');
+ const g=add(app,'div','','cal');for(const d of ['pn','wt','śr','cz','pt','so','nd'])add(g,'small',d);
+ for(let i=(new Date(y,m-1,1).getDay()+6)%7;i>0;i--)add(g,'span');
+ for(let d=1;d<=new Date(y,m,0).getDate();d++){
+  const day=mo+'-'+String(d).padStart(2,'0'),on=t=>t&&local(t).slice(0,10)===day,eps=list.filter(e=>on(e.start));
+  const marks=[[eps.length,'d1','ból'],[list.some(e=>e.meds.some(x=>on(x.t))||on(e.medOtherAt)),'d2','lek'],[eps.some(e=>[true,'tak'].includes(e.period)),'d3','miesiączka']].filter(x=>x[0]);
+  const b=btn(g,String(d),()=>{const e=eps.find(x=>x.end);if(e){view={id:e.id,step:0};render();scrollTo(0,0)}});
+  b.setAttribute('aria-label',[d,...marks.map(x=>x[2])].join(', '));add(b,'br');for(const x of marks)add(b,'i','','dot '+x[1]);
+ }
+ const k=add(app,'p','','m');for(const [c,t] of [['d1','ból'],['d2','lek'],['d3','miesiączka']]){add(k,'i','','dot '+c);k.append(' '+t+'   ')}
+}
+function tiles(e,box){
+ add(box,'p','Siła bólu (10 to najsilniejszy)');const g=add(box,'div','','tiles');
+ for(let v=1;v<=10;v++)btn(g,String(v),()=>{e.pain=v;save(e);render()}).setAttribute('aria-pressed',e.pain===v);
+}
+function report(app){
+ const mo=view.month,[y,m]=mo.split('-').map(Number),n=new Date(y,m,0).getDate();
+ btn(app,'← Wróć',()=>{view=null;render()},'noprint');
+ const i=add(add(app,'label','Miesiąc','noprint'),'input');i.type='month';i.value=mo;i.onchange=()=>{if(i.value){view={month:i.value};render()}};
+ btn(app,'Drukuj lub zapisz PDF',()=>print(),'noprint');
+ add(app,'h1','Dzienniczek bólów głowy, '+mo);
+ add(app,'p','Imię i nazwisko: ........................................ Telefon: ........................');
+ const tb=add(add(app,'div','','scroll'),'table'),head=add(tb,'tr');
+ for(const h of ['Dni miesiąca',...Array.from({length:n},(_,d)=>d+1),'SUMA'])add(head,'th',String(h));
+ const day=t=>local(t).startsWith(mo)?+local(t).slice(8,10):0;
+ const row=(title,cells,total)=>{const tr=add(tb,'tr');add(tr,'th',title);for(let d=1;d<=n;d++)add(tr,'td',String(cells[d]??''));add(tr,'td',String(total??(Object.keys(cells).length||'')))};
+ const eps=list.filter(e=>day(e.start));
+ const mark=(title,test)=>{const c={};for(const e of eps)if(test(e))c[day(e.start)]='×';row(title,c)};
+ const pain={};for(const e of list){const d=new Date(e.start);d.setHours(12,0,0,0);const end=local(e.end||Date.now()).slice(0,10);for(;local(+d).slice(0,10)<=end;d.setDate(d.getDate()+1))if(day(+d))pain[day(+d)]='×'}
+ row('Dni z bólem głowy',pain);
+ for(const t of TYPES)mark(t,e=>e.type===t);
+ const force={},hours={};for(const e of eps){const d=day(e.start);if(e.pain!=null)force[d]=Math.max(force[d]||0,e.pain);if(e.end)hours[d]=Math.round(((hours[d]||0)+(e.end-e.start)/36e5)*10)/10}
+ row('Siła bólu (1–10)',force,'');row('Liczba godzin',hours,'');
+ const has=(e,k,a)=>a.some(x=>(e[k]||[]).includes(x));
+ for(const [t,a] of [['Nudności/wymioty',['Nudności','Wymioty']],['Nadwrażliwość na światło, zapach, dźwięk',['Wrażliwość na światło','Wrażliwość na zapach','Wrażliwość na dźwięk']],...EXTRA.map(x=>[x,[x]])])mark(t,e=>has(e,'symptoms',a));
+ mark('Inne objawy',e=>e.symptomsOther);
+ const meds=list.flatMap(e=>[...e.meds,...(e.medOther?[{n:e.medOther,t:e.medOtherAt,q:1}]:[])]).filter(x=>day(x.t));
+ for(const name of new Set(meds.map(x=>x.n))){const c={};let sum=0;for(const x of meds.filter(x=>x.n===name)){c[day(x.t)]=(c[day(x.t)]||0)+qty(x);sum+=qty(x)}row(name+' (tabl.)',c,sum)}
+ for(const f of EFFECTS)mark(f,e=>has(e,'effect',[f]));
+ const cats=[];for(const o of GROUPS[2][2]){if(o[0]==='#')cats.push([]);else cats[cats.length-1].push(o)}
+ const use=['Alkohol','Czerwone wino','Nadmiar kofeiny','Odstawienie kofeiny'];
+ mark('Wyzwalacz: leki',e=>has(e,'causes',cats[6]));
+ mark('Wyzwalacz: używki',e=>has(e,'causes',use));
+ mark('Wyzwalacz: nieregularny tryb życia',e=>has(e,'causes',[...cats[0],'Pominięty posiłek']));
+ mark('Miesiączka lub tuż przed',e=>[true,'tak','tuż przed'].includes(e.period));
+ mark('Wyzwalacz: pogoda',e=>has(e,'causes',cats[4]));
+ mark('Wyzwalacz: dieta',e=>has(e,'causes',cats[1].filter(x=>!use.includes(x)&&x!=='Pominięty posiłek')));
+ mark('Wyzwalacz: inne',e=>e.causesOther||has(e,'causes',[...cats[2],...cats[3],...cats[5]]));
+}
 function render(){
  clearTimeout(timer);const app=$('app');app.textContent='';
+ app.className=view&&view.month?'wideview':'';
+ if(view&&view.month)return report(app);
  const e=view&&list.find(x=>x.id===view.id);
  if(e)summary(app,e);else{view=null;home(app)}
 }
 function exportCsv(){
  const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
- const rows=[['Początek','Koniec','Leki','Ból','HP','Objawy','Co pomogło','Możliwa przyczyna','Miesiączka','Notatka'],...list.map(e=>[fmt(e.start),fmt(e.end),[...e.meds.map(medText),e.medOther?e.medOther+': '+fmt(e.medOtherAt):'',e.noMed?'BRAK':''].filter(Boolean).join(' | '),e.pain,e.hp,picked(e,'symptoms'),picked(e,'helped'),picked(e,'causes'),e.period===true?'tak':e.period||'',e.note])];
+ const rows=[['Początek','Koniec','Leki','Ból','HP','Typ bólu','Efekt leku','Objawy','Co pomogło','Możliwa przyczyna','Miesiączka','Notatka'],...list.map(e=>[fmt(e.start),fmt(e.end),[...e.meds.map(medText),e.medOther?e.medOther+': '+fmt(e.medOtherAt):'',e.noMed?'BRAK':''].filter(Boolean).join(' | '),e.pain,e.hp,e.type,picked(e,'effect'),picked(e,'symptoms'),picked(e,'helped'),picked(e,'causes'),e.period===true?'tak':e.period||'',e.note])];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='migreny.csv';a.click();
 }
 (async()=>{
